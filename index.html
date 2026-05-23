@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROPREADY OS | AI-Powered Property Transaction Readiness Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  /* PROPREADY OS Colours: Deep Navy, Electric Blue, Gold/Amber */
+  --blue:#0B1F4E;
+  --blue-light:#1A3A8A;
+  --blue-dim:#0D2660;
+  --blue-dark:#071540;
+  --blue-deeper:#040D28;
+
+  --accent:#F59E0B;
+  --accent-light:#FEF3C7;
+  --accent-dim:#D97706;
+
+  /* Nav / Footer BG Deep Navy */
+  --nav-bg:#0B1F4E;
+  --footer-bg:#071540;
+
+  /* Page Backgrounds Cool White / Light Blue */
+  --bg-white:#F8FAFF;
+  --bg-light:#EEF3FF;
+  --bg-section:#E0EAFF;
+  --bg-card:#F8FAFF;
+
+  --card-border:rgba(11,31,78,0.18);
+  --card-border-strong:rgba(11,31,78,0.38);
+
+  --text-dark:#060E26;
+  --text-mid:#1A2D5A;
+  --text-muted:#4A5E8A;
+  --text-light:#7A8EB0;
+  --white:#FFFFFF;
+
+  --nav-h:72px;
+  --max-w:1200px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --display:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+
+body{font-family:var(--font);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-light);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+img{display:block;max-width:100%;}
+
+/* ─── NAVBAR ─────────────────────────────────────────── */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
+  background:var(--nav-bg);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+  z-index:1000;display:flex;align-items:center;
+  padding:0 clamp(16px,5vw,60px);
+  justify-content:space-between;
+  transition:border-color 0.3s;
+  box-shadow:0 2px 24px rgba(7,21,64,0.4);
+}
+.nav-logo{
+  font-family:var(--display);font-size:18px;font-weight:800;
+  color:var(--white);letter-spacing:-0.3px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;text-decoration:none;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:40px;height:40px;
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,0.2);
+  border:1px solid rgba(255,255,255,0.3);
+}
+.nav-logo-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-text span{font-size:10px;font-family:var(--mono);font-weight:500;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{
+  background:none;border:none;
+  color:rgba(255,255,255,0.85);
+  font-size:11px;font-weight:600;
+  padding:8px 14px;border-radius:7px;
+  transition:all 0.22s var(--ease);
+  cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;
+  position:relative;white-space:nowrap;
+}
+.nav-links li button:hover{color:#fff;background:rgba(255,255,255,0.15);}
+.nav-links li button.active{color:#fff;background:rgba(255,255,255,0.2);}
+.nav-links li button.active::after{
+  content:'';position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%);width:14px;height:2px;
+  background:var(--accent);border-radius:2px;
+}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{
+  background:var(--accent);
+  color:var(--blue-dark);border:none;padding:9px 20px;border-radius:8px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:all 0.22s;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(245,158,11,0.35);
+}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,158,11,0.5);background:#FBBF24;}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;width:100%;
+  background:var(--blue-dark);backdrop-filter:blur(20px);
+  padding:12px 20px 20px;flex-direction:column;gap:2px;
+  z-index:999;border-bottom:1px solid rgba(255,255,255,0.1);
+  animation:slideDown 0.25s var(--ease-out);
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{
+  background:none;border:none;color:rgba(255,255,255,0.8);
+  font-size:13px;font-weight:600;padding:13px 12px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  cursor:pointer;font-family:var(--mono);text-align:left;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:color 0.2s,background 0.2s;border-radius:6px;
+}
+.mobile-nav button:hover{color:#fff;background:rgba(255,255,255,0.1);}
+.mobile-nav .mob-cta{
+  margin-top:8px;background:var(--accent);
+  color:var(--blue-dark);border:none;padding:13px;
+  border-radius:8px;font-weight:700;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  font-family:var(--mono);
+}
+
+/* ─── PAGE SYSTEM ─────────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SECTION COMMONS ─────────────────────────────────── */
+.label-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue-light);margin-bottom:14px;
+}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--blue);}
+.label-tag-white{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.8);margin-bottom:14px;
+}
+.label-tag-white::before{content:'';width:20px;height:1px;background:rgba(255,255,255,0.6);}
+
+.section-h2{
+  font-family:var(--display);font-size:clamp(28px,3.5vw,52px);
+  font-weight:800;line-height:1.1;letter-spacing:-0.8px;
+  margin-bottom:10px;
+}
+.section-h2.blue-txt{color:var(--blue-dark);}
+.section-h2.dark{color:var(--text-dark);}
+.section-h2.white{color:var(--white);}
+
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-blue{background:linear-gradient(90deg,var(--blue),transparent);}
+.divider-white{background:linear-gradient(90deg,rgba(255,255,255,0.8),transparent);}
+.divider-center{margin:16px auto 28px;}
+
+.para-dark{color:var(--text-mid);line-height:1.85;font-size:17px;}
+.para-light{color:rgba(255,255,255,0.85);line-height:1.85;font-size:17px;}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+
+/* ─── BUTTONS ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--blue-light),var(--blue-dark));
+  color:var(--white);padding:13px 28px;border-radius:8px;
+  text-decoration:none;font-weight:700;font-size:12px;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(11,31,78,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(11,31,78,0.5);}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--blue);color:var(--blue-dark);
+  padding:12px 28px;border-radius:8px;text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);background:none;cursor:pointer;
+}
+.btn-secondary:hover{background:rgba(11,31,78,0.08);border-color:var(--blue-dim);}
+
+.btn-white{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);color:var(--blue-dark);
+  padding:12px 28px;border-radius:8px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,0.12);
+}
+.btn-white:hover{transform:translateY(-2px);background:var(--accent-light);box-shadow:0 8px 28px rgba(0,0,0,0.2);}
+
+/* ─── STATUS BADGES ─────────────────────────────── */
+.risk-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;
+}
+.risk-blue{background:rgba(11,31,78,0.1);color:var(--blue-dim);border:1px solid rgba(11,31,78,0.28);}
+.risk-light{background:rgba(245,158,11,0.15);color:var(--blue-dark);border:1px solid rgba(245,158,11,0.35);}
+.risk-green{background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero{
+  background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 40%,#D0DEFF 100%);
+  padding:clamp(60px,10vw,100px) 0 clamp(50px,8vw,80px);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(11,31,78,0.12) 0%,transparent 70%);
+}
+.hero-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:0 clamp(16px,4vw,60px);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);
+  align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(11,31,78,0.12);border:1px solid rgba(11,31,78,0.3);
+  border-radius:30px;padding:6px 16px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--blue-dim);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{
+  font-family:var(--display);font-size:clamp(34px,5vw,64px);
+  font-weight:800;line-height:1.06;letter-spacing:-1.5px;color:var(--text-dark);
+  margin-bottom:6px;
+}
+h1 .blue{color:var(--blue-light);}
+h1 .dark-blue{color:var(--blue-dark);}
+.hero-rule{width:48px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-dim));border-radius:2px;margin:20px 0;}
+.hero-body{font-size:17px;color:var(--text-mid);line-height:1.8;margin-bottom:28px;max-width:540px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+.hero-mini-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-mini-card{
+  background:rgba(255,255,255,0.85);
+  border:1px solid rgba(11,31,78,0.2);
+  border-radius:12px;padding:14px 18px;min-width:140px;
+  backdrop-filter:blur(8px);
+}
+.hero-mini-card strong{
+  display:block;font-family:var(--display);
+  font-size:22px;font-weight:800;color:var(--blue-dark);
+}
+.hero-mini-card span{font-size:11px;color:var(--text-muted);font-family:var(--mono);}
+
+/* DASHBOARD CARD */
+.score-card{
+  background:#fff;border-radius:18px;
+  border:1px solid rgba(11,31,78,0.18);
+  padding:24px;box-shadow:0 8px 40px rgba(11,31,78,0.12);
+}
+.score-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.score-card-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.dashboard-title{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);}
+.live-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--blue-light);letter-spacing:1.5px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+.score-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(11,31,78,0.08);}
+.score-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;flex-shrink:0;}
+.score-icon.blue-bg{background:rgba(11,31,78,0.12);color:var(--blue-dim);}
+.score-icon.light-bg{background:rgba(245,158,11,0.15);color:var(--blue-dark);}
+.score-icon.green-bg{background:rgba(16,185,129,0.1);color:#059669;}
+.score-lbl{flex:1;font-size:12px;color:var(--text-muted);}
+.score-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;background:linear-gradient(135deg,rgba(11,31,78,0.08),rgba(245,158,11,0.1));border-radius:12px;border:1px solid rgba(11,31,78,0.12);}
+.score-big-num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--blue-light);line-height:1;}
+.score-big-info .label{font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big-info .sub{font-size:11px;color:var(--text-muted);margin-top:3px;font-family:var(--mono);}
+
+/* ─── STATS STRIP ─────────────────────────────────────── */
+.section-blue{
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-deeper) 100%);
+  padding:clamp(60px,8vw,96px) 0;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;
+}
+.stat-card{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  border-radius:16px;padding:clamp(20px,3vw,30px);
+  text-align:center;transition:transform 0.25s,border-color 0.25s;
+}
+.stat-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.3);}
+.stat-num{font-family:var(--display);font-size:clamp(32px,4vw,48px);font-weight:800;color:#fff;margin-bottom:10px;}
+.stat-lbl{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;}
+
+/* ─── PLATFORM SECTION ─────────────────────────────────── */
+.platform-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.platform-sub{max-width:760px;margin-bottom:44px;color:var(--text-mid);}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.platform-card{
+  background:#fff;border:1px solid rgba(11,31,78,0.15);
+  border-radius:18px;overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+  box-shadow:0 2px 12px rgba(11,31,78,0.06);
+}
+.platform-card:hover{border-color:rgba(11,31,78,0.35);box-shadow:0 12px 40px rgba(11,31,78,0.12);transform:translateY(-3px);}
+.platform-img-wrap{width:100%;height:180px;overflow:hidden;background:linear-gradient(135deg,var(--bg-light),var(--bg-section));}
+.platform-img-wrap img{width:100%;height:100%;object-fit:cover;}
+
+/* Image placeholder styled beautifully */
+.img-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;
+}
+.img-placeholder i{font-size:36px;color:var(--blue-light);opacity:0.7;}
+.img-placeholder span{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--blue-dim);opacity:0.6;text-transform:uppercase;}
+
+.platform-card .inner{padding:22px;}
+.element-badge{
+  display:inline-block;background:rgba(11,31,78,0.1);
+  color:var(--blue-dim);border-radius:6px;
+  padding:3px 10px;font-family:var(--mono);font-size:9px;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:12px;border:1px solid rgba(11,31,78,0.18);
+}
+.platform-card h3{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:10px;line-height:1.3;}
+.platform-card p{font-size:13px;color:var(--text-muted);line-height:1.75;}
+.more-text{display:none;font-size:13px;color:var(--text-muted);line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px solid rgba(11,31,78,0.1);}
+.platform-card.open .more-text{display:block;}
+.expand-btn{
+  margin-top:16px;background:none;border:1px solid rgba(11,31,78,0.28);
+  color:var(--blue-dim);padding:7px 18px;border-radius:7px;
+  font-size:11px;font-weight:700;cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;transition:all 0.2s;
+}
+.expand-btn:hover{background:rgba(11,31,78,0.08);border-color:var(--blue);}
+
+/* ─── WHY SECTION ─────────────────────────────────────── */
+.why-section{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;}
+.why-card{
+  background:#fff;border:1px solid rgba(11,31,78,0.15);
+  border-radius:16px;padding:clamp(20px,3vw,30px);
+  transition:border-color 0.25s,box-shadow 0.25s;
+}
+.why-card:hover{border-color:rgba(11,31,78,0.35);box-shadow:0 8px 28px rgba(11,31,78,0.1);}
+.why-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(11,31,78,0.12),rgba(245,158,11,0.15));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;font-size:20px;color:var(--blue-light);
+  border:1px solid rgba(11,31,78,0.18);
+}
+.why-card h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:10px;}
+.why-card p{font-size:13px;color:var(--text-muted);line-height:1.75;}
+
+/* ─── SECTION LIGHT / ALT ─────────────────────────────── */
+.section-light{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.section-alt{background:var(--bg-light);padding:clamp(60px,8vw,96px) 0;}
+
+/* ─── MARKET CHARTS ─────────────────────────────────────── */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;}
+.chart-card{
+  background:#fff;border:1px solid rgba(11,31,78,0.15);
+  border-radius:18px;padding:24px;
+  box-shadow:0 4px 16px rgba(11,31,78,0.06);
+}
+.chart-card h4{font-family:var(--display);font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.chart-card p{font-size:12px;color:var(--text-muted);margin-bottom:20px;font-family:var(--mono);}
+.chart-wrap{height:260px;position:relative;}
+
+/* ─── ABOUT PAGE ─────────────────────────────────────────── */
+.about-hero{
+  background:linear-gradient(140deg,#E0EAFF 0%,#D0DEFF 60%,#B8CCF8 100%);
+  padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);
+  position:relative;overflow:hidden;
+}
+.about-hero::after{
+  content:'';position:absolute;bottom:-60px;left:-60px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(11,31,78,0.15) 0%,transparent 70%);
+}
+.about-hero .container{position:relative;z-index:1;}
+.founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px;}
+.founder-card{
+  background:#fff;border:1px solid rgba(11,31,78,0.15);
+  border-radius:18px;padding:clamp(20px,3vw,36px);
+  box-shadow:0 4px 20px rgba(11,31,78,0.08);
+}
+.founder-img{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--blue-light),var(--blue-dark));display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:24px;font-weight:800;color:#fff;margin-bottom:16px;}
+.founder-card h3{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:4px;}
+.founder-card .role{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:14px;}
+.founder-card p{font-size:13px;color:var(--text-muted);line-height:1.8;}
+.founder-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.f-badge{background:rgba(11,31,78,0.08);border:1px solid rgba(11,31,78,0.18);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--blue-dim);letter-spacing:0.5px;}
+
+/* ─── FAQ ─────────────────────────────────────────────── */
+.faq-wrap{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.faq-item{background:#fff;border:1px solid rgba(11,31,78,0.15);border-radius:14px;overflow:hidden;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:16px;}
+.faq-q h4{font-family:var(--display);font-size:15px;font-weight:600;color:var(--text-dark);}
+.faq-icon{font-size:20px;font-weight:300;color:var(--blue-light);flex-shrink:0;transition:transform 0.3s;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-body{display:none;padding:0 22px 18px;font-size:14px;color:var(--text-muted);line-height:1.8;border-top:1px solid rgba(11,31,78,0.08);}
+.faq-item.open .faq-body{display:block;}
+
+/* ─── PRICING ─────────────────────────────────────────── */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;}
+.price-card{
+  background:#fff;border:1px solid rgba(11,31,78,0.15);
+  border-radius:18px;padding:clamp(22px,3vw,36px);
+  position:relative;transition:border-color 0.25s,box-shadow 0.25s,transform 0.25s;
+  box-shadow:0 4px 16px rgba(11,31,78,0.06);
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(11,31,78,0.14);}
+.price-card.featured{
+  border:2px solid var(--blue-light);
+  box-shadow:0 8px 40px rgba(11,31,78,0.18);
+  transform:scale(1.03);
+}
+.price-card.featured:hover{transform:scale(1.03) translateY(-4px);}
+.featured-label{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--blue-light),var(--blue-dark));
+  color:#fff;padding:4px 18px;border-radius:20px;
+  font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  white-space:nowrap;
+}
+.price-tier{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:8px;}
+.price-title{font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:12px;}
+.price-amount{font-family:var(--display);font-size:clamp(34px,4vw,48px);font-weight:800;color:var(--blue-dark);line-height:1;}
+.price-amount span{font-size:16px;font-weight:500;color:var(--text-muted);}
+.price-desc{font-size:13px;color:var(--text-muted);margin:12px 0 20px;line-height:1.6;}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.price-features li{font-size:13px;color:var(--text-mid);display:flex;align-items:flex-start;gap:8px;}
+.price-features li::before{content:'✓';color:var(--blue-light);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* ─── PROCESS ─────────────────────────────────────────── */
+.process-step{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(30px,5vw,72px);align-items:center;
+  margin-bottom:clamp(56px,8vw,96px);
+}
+.process-step:last-child{margin-bottom:0;}
+.step-num{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:12px;}
+.step-h3{font-family:var(--display);font-size:clamp(22px,2.5vw,32px);font-weight:800;color:var(--text-dark);margin-bottom:16px;line-height:1.2;}
+.step-p{color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:18px;}
+.step-img{
+  width:100%;aspect-ratio:16/10;border-radius:16px;
+  border:1px solid rgba(11,31,78,0.15);overflow:hidden;
+  box-shadow:0 8px 32px rgba(11,31,78,0.1);
+  background:linear-gradient(135deg,var(--bg-light),var(--bg-section));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+}
+.step-img i{font-size:48px;color:var(--blue-light);opacity:0.6;}
+.step-img span{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--blue-dim);text-transform:uppercase;}
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,60px);margin-top:44px;}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
+.form-group label{font-size:13px;font-weight:600;color:var(--text-dark);font-family:var(--mono);letter-spacing:0.5px;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px 16px;border:1.5px solid rgba(11,31,78,0.18);
+  border-radius:10px;font-size:14px;font-family:var(--font);
+  color:var(--text-dark);background:#fff;
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue-light);box-shadow:0 0 0 3px rgba(11,31,78,0.1);}
+.form-group textarea{min-height:120px;resize:vertical;}
+.contact-info{display:flex;flex-direction:column;gap:0;}
+.contact-info h3{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:16px;}
+.contact-info p{font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:28px;}
+.contact-detail{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(11,31,78,0.1);}
+.contact-detail .icon{width:44px;height:44px;background:rgba(11,31,78,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--blue-light);flex-shrink:0;font-size:18px;}
+.contact-detail .text strong{display:block;font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:2px;}
+.contact-detail .text span{font-size:13px;color:var(--text-muted);}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{background:var(--footer-bg);padding:clamp(48px,6vw,80px) 0 0;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+.footer-brand{font-family:var(--display);font-size:22px;font-weight:800;color:#fff;margin-bottom:14px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:20px;}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px;}
+.footer-badge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.8);letter-spacing:0.5px;}
+.footer-col-title{font-family:var(--mono);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:16px;}
+.footer-col{display:flex;flex-direction:column;gap:10px;}
+.footer-col a{font-size:13px;color:rgba(255,255,255,0.65);cursor:pointer;transition:color 0.2s;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom-bar{border-top:1px solid rgba(255,255,255,0.1);padding:20px 0;display:flex;align-items:center;justify-content:space-between;}
+.footer-bottom-bar p{font-size:12px;color:rgba(255,255,255,0.45);font-family:var(--mono);}
+.footer-bottom-bar p span{color:rgba(255,255,255,0.7);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:12px;color:rgba(255,255,255,0.5);cursor:pointer;font-family:var(--mono);transition:color 0.2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,0.85);}
+
+/* ─── COMPARISON TABLE ───────────────────────── */
+.comp-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:40px;border-radius:16px;border:1px solid rgba(11,31,78,0.15);box-shadow:0 4px 16px rgba(11,31,78,0.06);}
+.comp-table{width:100%;border-collapse:collapse;background:#fff;}
+.comp-table th{background:linear-gradient(135deg,var(--blue-dark),var(--blue-deeper));color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:16px 18px;text-align:left;}
+.comp-table th:first-child{border-radius:16px 0 0 0;}
+.comp-table th:last-child{border-radius:0 16px 0 0;}
+.comp-table td{padding:14px 18px;font-size:13px;color:var(--text-mid);border-bottom:1px solid rgba(11,31,78,0.08);}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table tr:hover td{background:rgba(11,31,78,0.03);}
+.comp-table td:first-child{font-weight:600;color:var(--text-dark);}
+.comp-table .yes{color:#059669;font-weight:700;}
+.comp-table .no{color:#94a3b8;font-weight:500;}
+.comp-table .highlight-col{background:rgba(11,31,78,0.05);}
+
+/* ─── ADDONS GRID ─────────────────────────────── */
+.addons-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .btn-demo-nav{display:none;}
+
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-inner > div:last-child{display:none;}
+  .hero .hero-mini-stats{display:none;}
+
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .platform-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .price-card.featured{transform:scale(1);}
+  .process-step{grid-template-columns:1fr;gap:28px;}
+  .step-img{aspect-ratio:16/9;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .charts-grid{grid-template-columns:1fr;}
+  .founders-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-bottom-bar{flex-direction:column;align-items:flex-start;gap:10px;}
+  .footer-bottom-links{flex-wrap:wrap;gap:12px;}
+  .section-light [style*="grid-template-columns:1fr 1fr"],
+  .section-alt [style*="grid-template-columns:1fr 1fr"]{
+    grid-template-columns:1fr !important;
+  }
+  [style*="grid-template-columns:repeat(3,1fr)"]{grid-template-columns:1fr !important;}
+  .addons-grid{grid-template-columns:1fr !important;}
+}
+@media(max-width:600px){
+  .stats-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .hero-mini-stats{flex-direction:column;}
+  .hero-mini-card{min-width:unset;width:100%;}
+  .btn-primary,.btn-secondary,.btn-white{width:100%;justify-content:center;}
+  .footer-bottom-links{flex-direction:column;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      PROPREADY OS
+      <span>Transaction Readiness Platform</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><button id="nav-home" class="active" onclick="showPage('home')">Home</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-process" onclick="showPage('process')">Process</button></li>
+    <li><button id="nav-faq" onclick="showPage('faq')">FAQ</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-contact" onclick="showPage('contact')">Contact</button></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Request Demo</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('process');closeMobile()">Process</button>
+  <button onclick="showPage('faq');closeMobile()">FAQ</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Request Demo →</button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : HOME
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          UK's First AI Property Transaction Readiness Platform
+        </div>
+        <h1>
+          Operate.<br>
+          <span class="blue">Scale.</span>
+          <span class="dark-blue">Succeed.</span>
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-body">
+          PROPREADY OS is an AI-powered operating system that unifies people, processes, and properties in one intelligent platform  helping UK real estate organisations streamline operations, eliminate blind marketing, and close transactions faster with provable readiness intelligence.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')">Book a Platform Demo</button>
+          <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+        </div>
+       
+        
+      </div>
+      <!-- DASHBOARD CARD -->
+      <div>
+        <div class="score-card">
+          <div class="score-card-top">
+            <div>
+              <div class="score-card-label">PROPREADY OS · Live Readiness Engine</div>
+              <h3 class="dashboard-title">Property Readiness Dashboard</h3>
+            </div>
+            <div class="live-dot-wrap"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">RS</div>
+            <span class="score-lbl">Readiness Score  14 Chestnut Lane</span>
+            <span class="score-val">92/100 ↑ Ready</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon green-bg">MI</div>
+            <span class="score-lbl">Material Information Compliance</span>
+            <span class="score-val">Verified ✓ NTSELAT</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon light-bg">DD</div>
+            <span class="score-lbl">Discrepancy Detection Alerts</span>
+            <span class="score-val">0 Blockers Found</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">TX</div>
+            <span class="score-lbl">Transaction DNA Fingerprint</span>
+            <span class="score-val">Cloned &amp; Active</span>
+          </div>
+          <div class="score-big">
+            <div class="score-big-num">7<span style="font-size:24px;">d</span></div>
+            <div class="score-big-info">
+              <div class="label">Time to Disclosure Readiness</div>
+              <div class="sub">vs 21-day industry avg · DDE Engine · DMCC Compliant</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">The UK Property Transaction Crisis</div>
+      <h2 class="section-h2 white">UK Agencies Are Losing Millions to<br>Transactional Blind Spots.</h2>
+      <div class="section-divider divider-white"></div>
+      <p class="para-light" style="max-width:760px;">
+        The UK generates 1.2 million residential property transactions annually, yet 1-in-3 fail  costing the economy hundreds of millions in wasted legal, surveying, and administrative fees. The average transaction takes 120 days post-offer, driven by reactive legal discovery and the absence of verified upfront information. PROPREADY OS is the live readiness intelligence infrastructure that eliminates blind marketing, enforces NTSELAT compliance, and protects agency pipeline velocity.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">33%</div>
+          <div class="stat-lbl">UK residential transaction fall-through rate  driven by reactive legal discovery and unverified upfront data</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">120d</div>
+          <div class="stat-lbl">Average completion time post-offer  systemic friction caused by missing evidence at the listing stage</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">15K+</div>
+          <div class="stat-lbl">Independent UK estate agency branches operating without a proactive readiness compliance platform</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">£100s M</div>
+          <div class="stat-lbl">Lost annually by UK property professionals to failed transactions, redundant legal cycles, and chain collapses</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM PREVIEW -->
+  <section class="platform-section">
+    <div class="container">
+      <div class="label-tag">Core Intelligence Modules</div>
+      <h2 class="section-h2 dark">Six Modules. One Complete AI-Powered Property OS.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark platform-sub">
+        PROPREADY OS combines Sales &amp; CRM, Project Management, Finance &amp; Accounts, Facility Management, Inventory &amp; Procurement, and Document Management into one unified SaaS platform  no-code, real-time, AI-driven.
+      </p>
+      <div class="platform-grid">
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder">
+             <img src="pro1.jpg" alt="Sales CRM Module">
+              <span>Sales &amp; CRM Module</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 01</div>
+            
+            <h3>Sales &amp; CRM Intelligence</h3>
+            <p>Manage leads, customers, bookings, and relationships seamlessly. AI-driven insights to boost pipeline conversion and maximise revenue in real time.</p>
+            <div class="more-text">
+              The Sales &amp; CRM module links every property instruction to a live Readiness Score  giving agents visibility into which listings are at risk of fall-through before they reach the market. Track buyer engagement, lead-to-offer velocity, and discrepancy alerts from a unified compliance-driven dashboard.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder">
+              <img src="pro2.jpg" alt="Project Management">
+
+              <span>Project Management</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 02</div>
+            <h3>Project Management &amp; Readiness Tracking</h3>
+            <p>Plan, track, and deliver property instructions on time and within compliance. Automate evidence-gathering workflows from listing to exchange.</p>
+            <div class="more-text">
+              The Project Management module maps every material information requirement to a structured, multi-step workflow  automatically progressing listings through compliance milestones. Real-time dashboards show each property's readiness stage, outstanding document gaps, and predicted exchange date based on current evidence velocity.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder">
+             <img src="pro3.jpg" alt="Finance & Accounts Module">
+              <span>Finance &amp; Accounts</span>
+            </div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 03</div>
+            <h3>Finance, Accounts &amp; Pipeline Reporting</h3>
+            <p>Automate invoicing, collections, payments, and financial reporting. Track pipeline P&amp;L directly linked to readiness and transaction velocity.</p>
+            <div class="more-text">
+              The Finance module directly connects commercial transaction outcomes to readiness metrics  enabling agencies to quantify the ROI of proactive compliance. Generate audit-ready revenue reports, forecast collection timelines based on readiness scores, and automate payment chasing for instruction fees and implementation services.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SECTION -->
+  <section class="why-section">
+    <div class="container">
+      <div class="label-tag">Why PROPREADY OS</div>
+      <h2 class="section-h2 dark">Built for the Compliance Era.<br>Not Just a CRM with an AI Badge.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-search-plus"></i></div>
+          <h4>Live Discrepancy Detection</h4>
+          <p>Moves beyond passive CRM storage to a live Discrepancy Detection Engine (DDE) that identifies title contradictions, lease anomalies, and missing warranties before the offer stage  acting rather than just recording.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-dna"></i></div>
+          <h4>Transaction DNA Fingerprinting</h4>
+          <p>Captures the patterns of successful, delay-free transactions and "clones" best-practice compliance logic across agency branches. When an expert conveyancer leaves, their readiness workflows stay permanently encoded in the platform.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>NTSELAT &amp; DMCC Compliance</h4>
+          <p>The platform is specifically designed around the UK's 2026 Material Information mandates, NTSELAT disclosure requirements, and DMCC Act standards  ensuring agencies remain compliant and audit-ready at all times.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-plug"></i></div>
+          <h4>CRM-Agnostic Integration</h4>
+          <p>Built to sit above any underlying estate agency CRM (Reapit, Alto) or conveyancing system  operators are never locked into a single software provider and onboarding takes hours, not weeks.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-leaf"></i></div>
+          <h4>ESG &amp; Net Zero Aligned</h4>
+          <p>Reduces the carbon footprint of the home-buying process by digitising evidence gathering, eliminating redundant surveying from failed chains, and directly supporting the UK government's Net Zero targets for the housing sector.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-pound-sign"></i></div>
+          <h4>SME-Optimised Pricing</h4>
+          <p>Tiered SaaS from £99/month  giving independent UK estate agencies enterprise-grade readiness intelligence and DMCC compliance without the cost of dedicated legal teams or bespoke software.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page home -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : ABOUT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <div class="label-tag">About Us</div>
+      <h2 class="section-h2 dark">Built by a Sales Leader Who Lived the Problem.<br><span style="color:var(--blue-dark);">Designed for the UK Compliance Era.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">PROPREADY OS is a UK-based SaaS venture founded by Venkata Sivaramakrishna Chowdary Raavi  combining 5+ years of B2B/B2C sales enablement, Salesforce CRM mastery, and a Master of Science in Management from Coventry University to solve the most pressing challenge facing UK residential real estate today: the "Workflow Gap" that causes 1-in-3 transactions to fail.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Get in Touch</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Vision &amp; Mission</div>
+      <h2 class="section-h2 dark">To Be the Definitive Operating System<br>for UK Residential Property Transactions.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-eye"></i></div>
+          <h4>Our Vision</h4>
+          <p>We aspire to be the definitive operating system for UK residential property transactions  fostering a future where every home is provably "sale-ready" at the point of instruction, ensuring transparency, certainty, and speed for buyers, sellers, and property professionals alike.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-bullseye"></i></div>
+          <h4>Our Mission</h4>
+          <p>To empower UK residential property professionals to achieve Transaction Readiness by leveraging PROPREADY OS to eliminate blind marketing, accelerate exchange velocity, and establish a verifiable, audit-ready data standard for the home-buying process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="label-tag">Core Values</div>
+      <h2 class="section-h2 dark">What Drives Everything We Build</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-eye"></i></div>
+          <h4>Transparency</h4>
+          <p>A commitment to the honest and proactive disclosure of material property information, ensuring consumers can make fully informed decisions from the earliest possible stage.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-balance-scale"></i></div>
+          <h4>Integrity</h4>
+          <p>Maintaining the highest standards of data verification to eliminate "blind marketing" and transactional uncertainty across the UK residential property sector.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-tachometer-alt"></i></div>
+          <h4>Efficiency</h4>
+          <p>Streamlining complex legal discovery and document synthesis into intuitive, high-velocity workflows that reduce systemic transaction friction for UK SME agencies.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-clipboard-check"></i></div>
+          <h4>Accountability</h4>
+          <p>Providing stakeholders with dynamic, data-driven audit trails needed to prove a property is truly ready for market, reducing the sector's staggering 33% failure rate.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-lightbulb"></i></div>
+          <h4>Innovation</h4>
+          <p>Continuously refining our Discrepancy Detection Engine (DDE) and Transaction Readiness scoring models to lead the digital transformation of the UK housing market.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><i class="fas fa-lock"></i></div>
+          <h4>Sovereignty</h4>
+          <p>Enabling agencies to own their Operational Readiness Logic as a proprietary asset  ensuring expert compliance knowledge remains within the business even amid high staff turnover.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Founder</div>
+      <h2 class="section-h2 dark">Founder Fit &amp; Domain Expertise</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="founders-grid">
+        <div class="founder-card">
+          <div class="founder-img">VS</div>
+          <h3>Venkata Sivaramakrishna Chowdary Raavi</h3>
+          <div class="role">Founder &amp; CEO · PROPREADY OS</div>
+          <p>Venkata brings extensive expertise in professional B2B/B2C sales, Salesforce CRM administration, and business process optimisation  having directly observed the systemic inefficiencies in the UK residential property market where information asymmetry and reactive workflows drive staggering fall-through rates.</p>
+          <p style="margin-top:12px;">His proven track record includes exceeding sales targets by 35%, resolving 50+ CRM-related operational issues, and designing marketing campaigns that increased lead generation by 30%. He holds an MSc in Management with Extended Professional Practice from Coventry University (London).</p>
+          <div class="founder-badges">
+            <span class="f-badge">MSc Management · Coventry University</span>
+            <span class="f-badge">BSc Electronics &amp; Communication</span>
+            <span class="f-badge">Salesforce CRM Certified</span>
+            <span class="f-badge">B2B/B2C Sales Expert</span>
+            <span class="f-badge">5+ Years Sales Leadership</span>
+          </div>
+        </div>
+        <div class="founder-card">
+          <div class="founder-img" style="background:linear-gradient(135deg,var(--accent-dim),var(--accent));"><i class="fas fa-award" style="font-size:28px;"></i></div>
+          <h3>Founder–Product–Market Alignment</h3>
+          <div class="role">Why Venkata is the Right Founder</div>
+          <p>The genesis of PROPREADY OS originated from Venkata's direct observation of systemic inefficiencies in residential property, where even high-performance agencies struggle with 2026 Material Information mandates due to a lack of proactive, point-of-listing readiness guidance.</p>
+          <p style="margin-top:12px;">His expertise in Salesforce CRM administration translates directly into transforming passive document-storage CRMs into active "readiness intelligence" platforms  the exact operational bridge that UK SME agencies need to navigate the Compliance Cliff.</p>
+          <div class="founder-badges">
+            <span class="f-badge">Best Sales Executive of the Year</span>
+            <span class="f-badge">35% Sales Target Exceeded</span>
+            <span class="f-badge">Aparna Constructions · India</span>
+            <span class="f-badge">UK Market Resident</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page about -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : PLATFORM
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-platform">
+  <section style="background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 50%,#D0DEFF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">The Platform</div>
+      <h2 class="section-h2 dark">One OS. Every Operation.<br><span style="color:var(--blue-dark);">Endless Possibilities.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">PROPREADY OS is an AI-powered, end-to-end property readiness and transaction orchestration platform. It converts fragmented property data into a live, verified, and audit-ready digital asset  shifting UK agencies from reactive post-offer discovery to proactive listing-stage readiness compilation.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request Platform Demo →</button>
+        <button class="btn-secondary" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Core Modules -->
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Core Capabilities</div>
+      <h2 class="section-h2 dark">Six Modules. Complete Transaction Readiness.</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="platform-grid" style="margin-bottom:48px;">
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder"> <img src="pro4.jpg" alt="Sales CRM"><span>Sales &amp; CRM</span></div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 01</div>
+            <h3>Sales &amp; CRM</h3>
+            <p>Manage leads, customers, bookings, and relationships seamlessly. AI-driven pipeline intelligence linked directly to readiness scores and compliance status.</p>
+            <div class="more-text">Track every lead from initial enquiry to exchange with readiness-weighted pipeline views. Automated alerts flag at-risk instructions before they reach the portal. CRM-agnostic design means PROPREADY OS layers above Reapit, Alto, or any existing system without forcing a costly replacement.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder"> <img src="pro5.jpg" alt="Project Management"><span>Project Management</span></div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 02</div>
+            <h3>Project Management</h3>
+            <p>Plan, track, and deliver property instructions on time and within budget. Automate readiness milestones from instruction to exchange with structured compliance workflows.</p>
+            <div class="more-text">Each property instruction receives a structured Project Readiness Plan  automatically generating task sequences aligned to NTSELAT Material Information requirements. Real-time progress tracking shows which instructions are on track, at risk, or blocked, with AI-generated remediation recommendations.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder"> <img src="pro6.jpg" alt="Finance & Accounts"><span>Finance &amp; Accounts</span></div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 03</div>
+            <h3>Finance &amp; Accounts</h3>
+            <p>Automate invoicing, collections, payments, and financial reporting. Generate pipeline P&amp;L reports directly linked to transaction readiness velocity and fall-through risk.</p>
+            <div class="more-text">The Finance module quantifies the commercial value of proactive compliance  showing agencies the exact revenue protected by early-stage discrepancy detection. Automated reconciliation and audit-ready financial trails ensure agencies remain compliant with CMA enforcement requirements.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder"> <img src="pro7.jpg" alt="Facility Management"><span>Facility Management</span></div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 04</div>
+            <h3>Facility Management</h3>
+            <p>Streamline maintenance, service requests, and asset management. Track property condition data that directly feeds into Material Information readiness scores.</p>
+            <div class="more-text">Facility data  including maintenance history, service charge records, and structural conditions  is automatically ingested into the Live Property Readiness Object, ensuring agents can evidence every aspect of a property's condition at the point of listing rather than discovering gaps post-offer.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder"> <img src="pro8.jpg" alt="Inventory & Procurement"><span>Inventory &amp; Procurement</span></div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 05</div>
+            <h3>Inventory &amp; Procurement</h3>
+            <p>Track inventory, manage vendors, and optimise procurement. Ensure all property documentation, legal packs, and evidence materials are tracked and verified in real time.</p>
+            <div class="more-text">The Inventory module treats property evidence as a managed asset  tracking the status, validity, and expiry of every document in a property's readiness pack. Automated procurement alerts notify agents when critical searches, surveys, or certificates need renewing before listing, preventing compliance gaps from derailing transactions.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <div class="img-placeholder"> <img src="pro9.jpg" alt="Document Management"><span>Document Management</span></div>
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 06</div>
+            <h3>Document Management</h3>
+            <p>Centralise, secure, and access important documents anytime. Auto-synthesise complex legal documents into structured readiness workflows with the Document-to-Data engine.</p>
+            <div class="more-text">The Document-to-Data Auto-Synthesis engine automatically deconstructs complex legal documents  such as 40-page local authority searches or title deeds  into clear, multi-step compliance workflows. Every document is scored for evidence confidence and cross-referenced against DMCC Act requirements in real time.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitor Comparison Table -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="label-tag">Competitive Positioning</div>
+      <h2 class="section-h2 dark">PROPREADY OS vs The Market</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:8px;">Existing platforms treat compliance as a passive afterthought. PROPREADY OS is the only platform engineered around proactive, upstream readiness intelligence for UK SME agencies.</p>
+      <div class="comp-table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Feature / Capability</th>
+              <th>Estate Agency CRM (Reapit/Alto)</th>
+              <th>Conveyancing Systems</th>
+              <th>Property Data Vendors</th>
+              <th>PROPREADY OS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Upstream Readiness Guidance</td><td class="no">None (Passive store)</td><td class="no">None (Post-offer)</td><td class="no">Partial (Data only)</td><td class="yes highlight-col">✓ Continuous Real-Time</td></tr>
+            <tr><td>Material Information Mapping</td><td class="no">Manual (Tick-box)</td><td class="no">None</td><td class="no">Medium (Data feed)</td><td class="yes highlight-col">✓ High (Auto-Synthesis)</td></tr>
+            <tr><td>Discrepancy Forensics (DDE)</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Proprietary DDE Engine</td></tr>
+            <tr><td>Transaction DNA Fingerprinting</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Cloning &amp; Benchmarking</td></tr>
+            <tr><td>CRM-Agnostic Orchestration</td><td class="no">No (Siloed)</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Modular API Layer</td></tr>
+            <tr><td>Readiness Scoring</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Risk-Weighted Live Score</td></tr>
+            <tr><td>NTSELAT / DMCC Compliance</td><td class="no">Manual</td><td class="no">Post-offer only</td><td class="no">Partial</td><td class="yes highlight-col">✓ Fully Automated</td></tr>
+            <tr><td>Federated Benchmarking (FTI)</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td class="yes highlight-col">✓ Community Compliance Network</td></tr>
+            <tr><td>Target Customer Segment</td><td class="no">Enterprise Sales Teams</td><td class="no">Legal/Conveyancing</td><td class="no">Data Aggregators</td><td class="yes highlight-col">✓ UK SME Agencies</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div><!-- end page platform -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : MARKET
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-market">
+  <section style="background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 50%,#D0DEFF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Market Analysis</div>
+      <h2 class="section-h2 dark">A £Multi-Billion Sector in Compliance Crisis.<br><span style="color:var(--blue-dark);">PROPREADY OS is the Solution.</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">The UK residential real estate sector facilitates 1.2 million transactions annually, supporting thousands of professional services. Yet 15,000+ independent SME agencies face a compliance cliff  with NTSELAT Material Information mandates enforcing strict upfront disclosure standards from 2026. PROPREADY OS targets this underserved segment with affordable, CRM-agnostic readiness intelligence.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request Demo →</button>
+        <button class="btn-secondary" onclick="showPage('pricing')">View Pricing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="label-tag">Market Data &amp; Intelligence</div>
+      <h2 class="section-h2 dark">The Numbers Behind the Opportunity</h2>
+      <div class="section-divider divider-blue"></div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h4>UK Property Readiness Market by Segment (SAM £M)</h4>
+          <p>Target addressable market across UK agency types and transaction hubs</p>
+          <div class="chart-wrap"><canvas id="chartSector"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>Key Operational Pain Points  UK Agency Survey (185 Respondents)</h4>
+          <p>Primary challenges driving adoption of PROPREADY OS</p>
+          <div class="chart-wrap"><canvas id="chartRootCause"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>PROPREADY OS vs Competitors  Capability Radar</h4>
+          <p>Platform capabilities vs existing market alternatives</p>
+          <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>UK PropTech Compliance Market Growth 2022–2030</h4>
+          <p>Global PropTech AI market growth (USD B) + UK compliance platform adoption (%)</p>
+          <div class="chart-wrap"><canvas id="chartGrowth"></canvas></div>
+        </div>
+      </div>
+      <div class="charts-grid" style="grid-template-columns:1fr;margin-top:32px;">
+        <div class="chart-card">
+          <h4>Platform Feature Comparison  PROPREADY OS vs Market Average</h4>
+          <p>Capability scores across key readiness intelligence dimensions (out of 100)</p>
+          <div class="chart-wrap"><canvas id="chartPerf"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Revenue Projections -->
+  <section class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">Financial Projections</div>
+      <h2 class="section-h2 white">3-Year Revenue Trajectory</h2>
+      <div class="section-divider divider-white"></div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">£105K</div>
+          <div class="stat-lbl">Year 1 Revenue · 75 active agency branches · London &amp; South East pilots · SaaS + Audit fees</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">£482K</div>
+          <div class="stat-lbl">Year 2 Revenue · 50–100 agency branches · Full UK launch · £146K net profit · CRM integrations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">£976K</div>
+          <div class="stat-lbl">Year 3 Revenue · 200+ UK SME firms · £321K net profit · National expansion · FTI network scaling</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-lbl">High-value UK-based PropTech and compliance roles created by Year 5 at platform maturity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page market -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE: PROCESS
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-process">
+  <section style="background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 50%,#D0DEFF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">How It Works</div>
+      <h2 class="section-h2 dark">From Reactive Blind Marketing<br>to <span style="color:var(--blue-dark);">Proactive Transaction Readiness</span></h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:680px;margin-bottom:40px;">PROPREADY OS operates as a closed-loop transaction readiness lifecycle  capturing, verifying, diagnosing, and continuously evolving your agency's compliance logic, so every listing decision is grounded in real evidence intelligence, not guesswork or reactive legal discovery.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Request a Demo →</button>
+        <button class="btn-secondary" onclick="showPage('platform')">Explore Modules</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">The 6-Phase Readiness Intelligence Lifecycle</div>
+      <h2 class="section-h2 dark">A Complete Closed-Loop Compliance System  Not Just a Document Store</h2>
+      <div class="section-divider divider-blue"></div>
+
+      <!-- Phase 1 -->
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 01 · Assess</div>
+          <h3 class="step-h3">Establish Your Property Readiness Baseline</h3>
+          <p class="step-p">PROPREADY OS ingests your agency data  listing types, typical evidence gaps, conveyancing timelines, and CRM structure  to build a comprehensive "Agency Readiness Ontology." The platform then runs your first diagnostic to establish baseline Evidence Confidence scores for your current pipeline.</p>
+          <p class="step-p">The Assessment phase surfaces the hidden cost of unmanaged compliance  giving you a precise, data-driven view of your "Workflow Gap" before any intervention strategy is deployed.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Evidence Confidence Baseline</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Compliance Gap Detection</span>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="pro10.jpg" alt="">
+          <span>Phase 01 · Readiness Assessment</span>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="process-step">
+        <div class="step-img">
+          <img src="pro11.jpg" alt="">
+          <span>Phase 02 · Transaction DNA</span>
+        </div>
+        <div>
+          <div class="step-num">Phase 02 · Fingerprint</div>
+          <h3 class="step-h3">Build Your Transaction DNA Profile</h3>
+          <p class="step-p">Using historical transaction data and compliance outcomes, PROPREADY OS constructs a "Transaction DNA Fingerprint"  identifying the exact evidence-gathering patterns that produce successful, delay-free exchanges at your agency and in your local market.</p>
+          <p class="step-p">This proprietary logic is encoded as a replicable workflow, allowing junior agents to achieve expert-level compliance outcomes instantly at the point of listing.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Evidential DNA Fingerprinting</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Expert Logic Cloning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 03 · Score</div>
+          <h3 class="step-h3">Live Property Readiness Scoring  Before Marketing Begins</h3>
+          <p class="step-p">As evidence is collected pre-listing, PROPREADY OS generates a real-time Readiness Score for each property  scoring evidence confidence against NTSELAT Material Information requirements and DMCC Act standards before the property reaches a portal.</p>
+          <p class="step-p">The Discrepancy Detection Engine (DDE) simultaneously identifies and classifies potential blockers  title contradictions, missing warranties, lease anomalies  providing immediate resolution pathways.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Live Readiness Score</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>DDE Blocker Detection</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>DMCC Act Compliance</span>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="pro12.jpg" alt="Readiness Scoring">
+          <span>Phase 03 · Readiness Scoring</span>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="process-step">
+        <div class="step-img">
+          <img src="pro13.jpg" alt="Discrepancy Detection">
+          <span>Phase 04 · Discrepancy Detection</span>
+        </div>
+        <div>
+          <div class="step-num">Phase 04 · Detect</div>
+          <h3 class="step-h3">Discrepancy Detection &amp; Pre-Offer Blocker Prevention</h3>
+          <p class="step-p">The DDE automatically diagnoses root causes of "quiet transaction failures"  such as contradictory title deeds, unverified cladding issues, or lease length disputes  by analysing the delta between DMCC legal instructions and uploaded evidence.</p>
+          <p class="step-p">Discrepancies are classified through a structured taxonomy for immediate resolution, ensuring that title defects and compliance gaps are cleared before any offer is accepted.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Root Cause Forensics</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Pre-Offer Risk Signals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 5 -->
+      <div class="process-step">
+        <div>
+          <div class="step-num">Phase 05 · Benchmark</div>
+          <h3 class="step-h3">Federated Readiness Benchmarking  Community Compliance Network</h3>
+          <p class="step-p">The Federated Transaction Intelligence (FTI) network enables anonymised "Transaction DNA" benchmarks from UK property transactions to improve predictive models continuously. Trends from high-compliance London agencies can inform a Manchester boutique's readiness strategy without revealing private client data.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Sector-Wide Readiness Insights</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Privacy-Safe Benchmarking</span>
+          </div>
+        </div>
+        <div class="step-img">
+          <img src="pro14.jpg" alt="FTI Benchmarking">
+          <span>Phase 05 · FTI Benchmarking</span>
+        </div>
+      </div>
+
+      <!-- Phase 6 -->
+      <div class="process-step">
+        <div class="step-img">
+          <img src="pro15.jpg" alt="Pipeline Reporting">
+          <span>Phase 06 · Pipeline Reporting</span>
+        </div>
+        <div>
+          <div class="step-num">Phase 06 · Report</div>
+          <h3 class="step-h3">Pipeline Velocity Reporting  From Compliance Data to Strategic Decisions</h3>
+          <p class="step-p">Every insight is delivered as a prioritised, KPI-style Pipeline Velocity Report  not raw data exports. Agency teams receive Readiness Scores, Evidence Confidence metrics, Fall-Through Risk alerts, and ranked action items ready for immediate deployment.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <span class="risk-badge risk-blue"><span class="risk-dot"></span>Readiness &amp; Velocity Scores</span>
+            <span class="risk-badge risk-light"><span class="risk-dot"></span>Audit-Ready Compliance Reports</span>
+            <span class="risk-badge risk-green"><span class="risk-dot"></span>Prioritised Action Items</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end page process -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : FAQ
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <section style="background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 60%,#D0DEFF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">FAQ</div>
+      <h2 class="section-h2 dark">Frequently Asked Questions</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">Everything you need to know about PROPREADY OS and what it means for your agency's transaction success rate in the compliance era.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container" style="max-width:840px;">
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is PROPREADY OS and why does my estate agency need it?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">PROPREADY OS is an AI-driven, end-to-end property readiness and transaction orchestration platform tailored for the UK residential real estate sector. It addresses the "Workflow Gap"  the systemic failure where reactive, post-offer legal discovery causes 33% of transactions to fall through. Unlike standard CRM tools that passively store documents, PROPREADY OS establishes a live Readiness Intelligence layer that verifies evidence, detects discrepancies, and scores properties for compliance before they reach a portal  reducing fall-throughs by 15–22% in pilot deployments.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>How is PROPREADY OS different from our existing CRM (Reapit / Alto)?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Existing CRMs are fundamentally passive  they store documents as attachments and manage contact pipelines, but they have no capability to verify whether a document satisfies Material Information requirements or detect title contradictions in real time. PROPREADY OS acts as an intelligent middleware layer above your existing CRM, adding the "readiness intelligence" that legacy tools lack  without forcing a costly platform replacement. It ingests live data from your CRM and transforms passive file storage into active compliance orchestration.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is the Discrepancy Detection Engine (DDE) and how does it work?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">The DDE is a diagnostic synchronisation module that automatically identifies root causes of transaction "quiet failures"  such as contradictory title deeds, unverified cladding data, missing warranties, or lease length disputes  by analysing the gap between DMCC legal requirements and the evidence actually uploaded for a property. It classifies each discrepancy through a structured taxonomy and generates a prioritised resolution pathway, allowing agents to clear blockers weeks before an offer is accepted rather than discovering them at the eleventh hour.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>Is PROPREADY OS compliant with NTSELAT Material Information requirements and the DMCC Act?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Yes. PROPREADY OS is architecturally designed specifically around the National Trading Standards Estate and Letting Agency Team (NTSELAT) guidance on Material Information and the Digital Markets, Competition and Consumers (DMCC) Act. The platform automatically maps unstructured property documents onto real-time Material Information conditions, generating audit-ready compliance trails that allow agents to prove adherence instantly for Trading Standards or Ombudsman inquiries. Full compliance with UK GDPR and ICO guidance is built in.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>What is Transaction DNA Fingerprinting and how does it protect my business?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Transaction DNA Fingerprinting captures the patterns of successful, delay-free transactions at your agency  identifying exactly which evidence-gathering workflows, disclosure sequences, and document verification steps consistently produce zero-query exchanges. This operational logic is encoded as a replicable template within PROPREADY OS, allowing new agents to immediately utilise your established best practices, protecting your business from the high cost of talent turnover and ensuring compliance quality remains consistent regardless of staff changes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>Which property sectors and agency types does PROPREADY OS serve?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">PROPREADY OS is purpose-built for UK independent SME estate agencies, mid-market conveyancing partners, and boutique founder-led property firms  the 15,000+ operators currently underserved by disconnected CRM tools and reactive conveyancing portals. It is particularly powerful for agencies handling leasehold instructions (where material information complexity is highest), multi-branch operations needing unified compliance standards, and founder-led boutiques where the founder's compliance expertise needs to scale across a growing team.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)"><h4>How do I get started with PROPREADY OS?</h4><span class="faq-icon">+</span></div>
+          <div class="faq-body">Getting started requires no CRM replacement and no complex integration. After selecting your plan (from £99/month), you complete a Readiness DNA setup session where you input your operational data and compliance baseline. PROPREADY OS then connects to your existing CRM and conveyancing systems via secure API integrations. Your first Property Readiness Dashboard and Evidence Confidence scores go live within days, and our Agency Success team guides you through the onboarding process to ensure immediate value from your first pilot instructions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page faq -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : PRICING
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-pricing">
+  <section style="background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 60%,#D0DEFF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container" style="text-align:center;">
+      <div class="label-tag" style="justify-content:center;">Pricing</div>
+      <h2 class="section-h2 dark">Simple, Transparent Plans<br>for Every Agency Size</h2>
+      <div class="section-divider divider-blue divider-center"></div>
+      <p class="para-dark" style="max-width:580px;margin:0 auto;">From independent boutique agencies to multi-branch property groups  PROPREADY OS has a plan designed for your transaction readiness needs. SME-optimised pricing starting from just £99/month.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Starter</div>
+          <div class="price-title">Readiness Core</div>
+          <div class="price-amount">£99<span>/mo</span></div>
+          <p class="price-desc">For independent boutique agencies needing core readiness tracking, compliance archiving, and basic listing alerts.</p>
+          <ul class="price-features">
+            <li>Readiness tracking per listing</li>
+            <li>Basic Material Information archiving</li>
+            <li>Listing compliance alerts</li>
+            <li>Evidence Confidence dashboard</li>
+            <li>Standard CRM API connection</li>
+            <li>Monthly pipeline report</li>
+            <li>Standard onboarding support</li>
+          </ul>
+          <button class="btn-secondary" onclick="showPage('contact')">Get Started</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="featured-label">Most Popular</div>
+          <div class="price-tier">Professional</div>
+          <div class="price-title">Transaction DNA</div>
+          <div class="price-amount">£249<span>/mo</span></div>
+          <p class="price-desc">For high-volume SME agencies requiring full DDE forensics, readiness scoring, and CRM/portal synchronisation.</p>
+          <ul class="price-features">
+            <li>Full DDE Engine  discrepancy forensics</li>
+            <li>Live Readiness Scoring per property</li>
+            <li>CRM &amp; portal sync (Reapit/Alto)</li>
+            <li>Transaction DNA Fingerprinting</li>
+            <li>Pre-offer Risk Signal alerts</li>
+            <li>Document-to-Data Auto-Synthesis</li>
+            <li>Priority agency success support</li>
+            <li>Weekly pipeline velocity reports</li>
+          </ul>
+          <button class="btn-primary" onclick="showPage('contact')">Start Free Trial</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-tier">Enterprise</div>
+          <div class="price-title">Enterprise Sovereign</div>
+          <div class="price-amount">£500<span>+/mo</span></div>
+          <p class="price-desc">For multi-branch property groups needing full transaction forensics, secure data nodes, and portfolio-wide benchmarking.</p>
+          <ul class="price-features">
+            <li>Full Transaction Forensics suite</li>
+            <li>Secure Data Nodes per branch</li>
+            <li>FTI Benchmarking access</li>
+            <li>Portfolio-wide readiness governance</li>
+            <li>Organisational governance index</li>
+            <li>Custom DDE model training</li>
+            <li>Dedicated account management</li>
+            <li>SLA-backed uptime guarantee</li>
+          </ul>
+          <button class="btn-secondary" onclick="showPage('contact')">Contact Sales</button>
+        </div>
+      </div>
+
+      <!-- Add-ons -->
+      <div style="margin-top:64px;">
+        <div class="label-tag">Professional Add-Ons</div>
+        <h2 class="section-h2 dark" style="font-size:clamp(22px,2.5vw,34px);">One-Time Implementation Services</h2>
+        <div class="section-divider divider-blue"></div>
+        <div class="addons-grid">
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-plug"></i></div>
+            <h4>API &amp; Data Sync  £750 one-time</h4>
+            <p>Secure integration with Reapit, Alto, and local authority data feeds. Full CRM-agnostic API bridge installation and sandbox testing environment. Typically completed within 24–48 hours of setup.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fas fa-stethoscope"></i></div>
+            <h4>Readiness Health Audit  £400 one-time</h4>
+            <p>Custom "Property Readiness" audits of your legacy listings and staff compliance training sessions. Includes an Agency Readiness Governance Index report identifying your highest-risk transaction patterns and recommended DDE calibration settings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page pricing -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : CONTACT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section style="background:linear-gradient(140deg,#EEF3FF 0%,#E0EAFF 60%,#D0DEFF 100%);padding:clamp(80px,12vw,120px) 0 clamp(60px,8vw,80px);">
+    <div class="container">
+      <div class="label-tag">Contact Us</div>
+      <h2 class="section-h2 dark">Request a Demo or Readiness Audit</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:600px;">Ready to eliminate blind marketing from your pipeline? Book a personalised PROPREADY OS demo and see your agency's real Readiness Score using live property data  not generic slides.</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <div class="contact-wrap">
+        <div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@agencyemail.co.uk">
+          </div>
+          <div class="form-group">
+            <label>Agency / Firm Name</label>
+            <input type="text" placeholder="Your estate agency or property firm name">
+          </div>
+          <div class="form-group">
+            <label>Business Type</label>
+            <select>
+              <option>Independent SME Estate Agency</option>
+              <option>Boutique Founder-Led Agency</option>
+              <option>Mid-Market Conveyancing Partner</option>
+              <option>Multi-Branch Property Group</option>
+              <option>Property Management Firm</option>
+              <option>Commercial Real Estate</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What are you most interested in?</label>
+            <textarea placeholder="Tell us about your current compliance challenges, CRM systems, transaction fall-through rates, or the features you'd like to explore..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;">Request Demo →</button>
+        </div>
+
+        <div class="contact-info">
+          <h3>Why Book a Demo?</h3>
+          <p>Our personalised demos show your agency's actual Evidence Confidence baseline, Property Readiness dashboard, and DDE diagnostic results using your real operational context  not generic examples or static presentations. We demonstrate how the Live Property Readiness Object, Discrepancy Detection Engine, and Transaction DNA Fingerprinting work together to reduce fall-throughs, accelerate exchange velocity, and protect your pipeline revenue in real time. Every demo is tailored to your agency's workflow, listing types, and compliance challenges.</p>
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div class="text">
+              <strong>Email Us</strong>
+              <span>propreadyosuk@outlook.com   </span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div class="text">
+              <strong>Phone</strong>
+              <span>+44 7442 230579 · Venkata Raavi</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="text">
+              <strong>UK Headquarters</strong>
+              <span>Worcester Park, Greater London, KT4 8PT</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div class="text">
+              <strong>Response Time</strong>
+              <span>Within 24 hours · Mon–Fri 9am–6pm GMT</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="text">
+              <strong>Data Privacy</strong>
+              <span>UK GDPR · ICO Registered · DDE Secured</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end page contact -->
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">PROPREADY OS</div>
+        <p class="footer-desc">The UK's AI-powered property transaction readiness operating system  verifying, scoring, and orchestrating every listing's compliance from instruction to exchange. Operate. Scale. Succeed. One OS. Every Operation. Endless Possibilities.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">UK GDPR Compliant</span>
+          <span class="footer-badge">ICO Registered</span>
+          <span class="footer-badge">NTSELAT Aligned</span>
+          <span class="footer-badge">DMCC Act Ready</span>
+          <span class="footer-badge">Net Zero Aligned</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Live Property Readiness Object</a>
+          <a onclick="showPage('platform')">Discrepancy Detection Engine</a>
+          <a onclick="showPage('platform')">Transaction DNA Fingerprinting</a>
+          <a onclick="showPage('platform')">Document-to-Data Auto-Synthesis</a>
+          <a onclick="showPage('platform')">Federated Transaction Intelligence</a>
+          <a onclick="showPage('platform')">Agency Readiness Dashboard</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col">
+          <a onclick="showPage('about')">About PROPREADY OS</a>
+          <a onclick="showPage('about')">Venkata Raavi · Founder &amp; CEO</a>
+          <a onclick="showPage('process')">How It Works</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('market')">Market Analysis</a>
+          <a onclick="showPage('pricing')">Pricing &amp; Plans</a>
+          <a onclick="showPage('contact')">Request a Demo</a>
+          <a onclick="showPage('contact')">Readiness Health Audit</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Independent SME Agencies</a>
+          <a onclick="showPage('platform')">Mid-Market Conveyancers</a>
+          <a onclick="showPage('platform')">Boutique Founder-Led Agencies</a>
+          <a onclick="showPage('platform')">Multi-Branch Property Groups</a>
+          <a onclick="showPage('pricing')">Readiness Core · £99/mo</a>
+          <a onclick="showPage('pricing')">Transaction DNA · £249/mo</a>
+          <a onclick="showPage('pricing')">Enterprise Sovereign · £500+/mo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p>© 2026 <span>PROPREADY OS</span> · Worcester Park, Greater London, UK · UK GDPR Compliant · by Venkata Sivaramakrishna Chowdary Raavi</p>
+      <div class="footer-bottom-links">
+        <a onclick="showPage('contact')">Privacy Policy</a>
+        <a onclick="showPage('contact')">Terms of Service</a>
+        <a onclick="showPage('contact')">Confidential Business Plan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+/* ─── PAGE NAV ───────────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);
+  if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');
+  card.classList.toggle('open');
+  btn.innerHTML=card.classList.contains('open')?'Show Less':'Learn More';
+}
+
+function toggleFAQ(el){el.parentElement.classList.toggle('open');}
+
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+/* ─── CHART THEME (Navy & Gold) ────────────────────────────── */
+const BLU='rgba(11,31,78,1)';
+const BLU2='rgba(26,58,138,0.8)';
+const BLU3='rgba(11,31,78,0.35)';
+const LBLU='rgba(245,158,11,0.85)';
+const LBLU2='rgba(254,243,199,0.9)';
+const GRID='rgba(11,31,78,0.08)';
+const MUTED='rgba(26,45,90,0.8)';
+
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=MUTED;
+
+/* ─── MARKET CHARTS ──────────────────────────── */
+function initMarketCharts(){
+  // UK Property Readiness SAM by Segment
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Independent SME Agencies','Mid-Market Conveyancers','Boutique Founder-Led','Multi-Branch Groups'],
+      datasets:[{
+        label:'SAM (£ Millions)',
+        data:[145,95,72,88],
+        backgroundColor:[BLU,BLU2,BLU3,LBLU],
+        borderRadius:6,barPercentage:0.6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'£'+v+'M'}}}}
+  });
+
+  // Pain Points Doughnut  Survey Data
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{
+      labels:['Title Anomalies Primary Cause (68%)','5+ hrs/week chasing docs (52%)','Interest in Readiness Platform (82%)','Would Pay £200–500/mo (78%)','Post-Offer Compliance Gaps (62%)'],
+      datasets:[{
+        data:[68,52,82,78,62],
+        backgroundColor:[BLU,BLU2,BLU3,LBLU,LBLU2],
+        borderColor:['rgba(11,31,78,0.9)','rgba(26,58,138,0.7)','rgba(11,31,78,0.4)','rgba(245,158,11,0.85)','rgba(254,243,199,0.9)'],
+        borderWidth:1.5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+
+  // Radar Competitive
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{
+      labels:['Upstream Readiness','Material Info Mapping','Discrepancy Forensics','Transaction DNA','CRM-Agnostic Layer','UK DMCC Compliance'],
+      datasets:[
+        {label:'PROPREADY OS',data:[5,5,5,5,5,5],backgroundColor:'rgba(11,31,78,0.1)',borderColor:BLU,borderWidth:2,pointBackgroundColor:BLU},
+        {label:'CRM (Reapit/Alto)',data:[1,2,1,1,1,2],backgroundColor:'rgba(245,158,11,0.06)',borderColor:LBLU,borderWidth:1.5,pointBackgroundColor:LBLU},
+        {label:'Conveyancing Systems',data:[1,1,1,1,1,2],backgroundColor:'rgba(245,158,11,0.04)',borderColor:'rgba(245,158,11,0.5)',borderWidth:1.5,pointBackgroundColor:'rgba(245,158,11,0.5)'},
+        {label:'Data Vendors',data:[2,2,1,1,1,1],backgroundColor:'rgba(26,45,90,0.04)',borderColor:'rgba(26,45,90,0.4)',borderWidth:1.5,pointBackgroundColor:'rgba(26,45,90,0.4)'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(11,31,78,0.01)',grid:{color:GRID},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+
+  // Market Growth
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026','2027','2028','2030'],
+      datasets:[
+        {label:'Global PropTech AI Market (USD B)',data:[12,18,26,36,50,70,95,160],backgroundColor:BLU2,borderRadius:5,barPercentage:0.55},
+        {type:'line',label:'UK Compliance Platform Adoption %',data:[null,3,7,12,22,35,52,75],borderColor:LBLU,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:LBLU,fill:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'$'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+
+  // Performance Comparison
+  new Chart(document.getElementById('chartPerf').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Upstream Readiness Guidance','Material Information Mapping','Discrepancy Forensics','Transaction DNA Cloning','CRM-Agnostic Integration','UK Regulatory Compliance'],
+      datasets:[
+        {label:'PROPREADY OS',data:[97,96,98,95,94,99],backgroundColor:BLU2,borderRadius:5,barPercentage:0.35},
+        {label:'Legacy Market Average',data:[3,5,2,1,2,4],backgroundColor:'rgba(245,158,11,0.4)',borderRadius:5,barPercentage:0.35}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED,font:{size:9}}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+' pts'}}}}
+  });
+}
+</script>
+</body>
+</html>
